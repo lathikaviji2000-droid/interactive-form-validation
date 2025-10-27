@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enhanced Form Validation</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <form id="userForm" novalidate>
+      <h2><i class="fas fa-user-circle"></i> Create Account</h2>
+
+      <div class="form-group">
+        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+        <span class="status-icon"></span>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+        <span class="status-icon"></span>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="password"><i class="fas fa-lock"></i> Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="Enter your password" required />
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <div class="strength-meter">
+          <div class="strength-bar"></div>
+        </div>
+        <span class="status-icon"></span>
+        <small class="error-message"></small>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn">Submit</button>
+        <button type="reset" class="btn reset">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <h3>🎉 Registration Successful!</h3>
+      <p>Your details have been submitted successfully.</p>
+      <button id="closeModal">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

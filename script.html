@@ -1,0 +1,119 @@
+// Select elements
+const form = document.getElementById('userForm');
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const togglePassword = document.querySelector('.toggle-password');
+const strengthBar = document.querySelector('.strength-bar');
+const modal = document.getElementById('successModal');
+const closeModal = document.getElementById('closeModal');
+
+// Validation Functions
+function validateName() {
+  const name = nameInput.value.trim();
+  const error = nameInput.nextElementSibling.nextElementSibling;
+  const icon = nameInput.nextElementSibling;
+
+  if (name.length < 3) {
+    showError(nameInput, icon, error, 'Name must be at least 3 characters');
+    return false;
+  } else {
+    showSuccess(nameInput, icon, error);
+    return true;
+  }
+}
+
+function validateEmail() {
+  const email = emailInput.value.trim();
+  const error = emailInput.nextElementSibling.nextElementSibling;
+  const icon = emailInput.nextElementSibling;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(email)) {
+    showError(emailInput, icon, error, 'Invalid email format');
+    return false;
+  } else {
+    showSuccess(emailInput, icon, error);
+    return true;
+  }
+}
+
+function validatePassword() {
+  const password = passwordInput.value.trim();
+  const error = passwordInput.parentElement.nextElementSibling.nextElementSibling;
+  const icon = passwordInput.parentElement.nextElementSibling;
+  const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+  updateStrength(password);
+
+  if (!passRegex.test(password)) {
+    showError(passwordInput, icon, error, 'Must have 8+ chars, uppercase, lowercase, number');
+    return false;
+  } else {
+    showSuccess(passwordInput, icon, error);
+    return true;
+  }
+}
+
+// Helper functions
+function showError(input, icon, messageElem, message) {
+  input.classList.add('error');
+  input.classList.remove('success');
+  icon.className = 'status-icon invalid';
+  messageElem.textContent = message;
+}
+
+function showSuccess(input, icon, messageElem) {
+  input.classList.remove('error');
+  input.classList.add('success');
+  icon.className = 'status-icon valid';
+  messageElem.textContent = '';
+}
+
+function updateStrength(password) {
+  let strength = 0;
+  if (password.match(/[a-z]+/)) strength++;
+  if (password.match(/[A-Z]+/)) strength++;
+  if (password.match(/[0-9]+/)) strength++;
+  if (password.length >= 8) strength++;
+
+  const colors = ['#ff6b6b', '#ffa502', '#2ed573', '#4cd137'];
+  const widths = ['25%', '50%', '75%', '100%'];
+  strengthBar.style.width = widths[strength - 1] || '0%';
+  strengthBar.style.background = colors[strength - 1] || '#fff';
+}
+
+// Toggle password visibility
+togglePassword.addEventListener('click', () => {
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text';
+    togglePassword.classList.replace('fa-eye', 'fa-eye-slash');
+  } else {
+    passwordInput.type = 'password';
+    togglePassword.classList.replace('fa-eye-slash', 'fa-eye');
+  }
+});
+
+// Real-time validation
+nameInput.addEventListener('input', validateName);
+emailInput.addEventListener('input', validateEmail);
+passwordInput.addEventListener('input', validatePassword);
+
+// Form submission
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const valid =
+    validateName() & validateEmail() & validatePassword();
+
+  if (valid) {
+    modal.style.display = 'flex';
+    form.reset();
+    strengthBar.style.width = '0%';
+    document.querySelectorAll('input').forEach((inp) => inp.classList.remove('success'));
+  }
+});
+
+closeModal.addEventListener('click', () => {
+  modal.style.display = 'none';
+});
